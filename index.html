@@ -89,27 +89,35 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
       <p class="sub">Type your own numbers. Nothing is sent anywhere and nothing is saved.</p>
       <div class="grid">
         <div>
-          <label for="cRate">Average nightly rate</label>
-          <input class="inp" id="cRate" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 165">
+          <label for="cRooms">Rooms</label>
+          <input class="inp" id="cRooms" type="number" inputmode="numeric" min="0" step="1">
+          <p class="hint">Example: 10</p>
         </div>
         <div>
-          <label for="cBook">Bookings per month</label>
-          <input class="inp" id="cBook" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 95">
+          <label for="cNights">Nights sold per room, per month</label>
+          <input class="inp" id="cNights" type="number" inputmode="numeric" min="0" step="1">
+          <p class="hint">Example: 20</p>
+        </div>
+        <div>
+          <label for="cRate">Average nightly rate</label>
+          <input class="inp" id="cRate" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 165</p>
         </div>
         <div>
           <label for="cPct">Booking site commission (%)</label>
-          <input class="inp" id="cPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="e.g. 18">
-          <p class="hint">Most booking sites charge between 10% and 30%.</p>
+          <input class="inp" id="cPct" type="number" inputmode="decimal" min="0" max="50" step="0.5">
+          <p class="hint">Example: 18. Most booking sites charge between 10% and 30%.</p>
         </div>
       </div>
       <div class="res" aria-live="polite">
-        <div class="rline big"><span class="k">A booking site takes<small>per month</small></span><span class="v" id="oTakeM">—</span></div>
-        <div class="rline big"><span class="k">A booking site takes<small>per year</small></span><span class="v" id="oTakeY">—</span></div>
-        <div class="rline"><span class="k">Per booking</span><span class="v dim" id="oTakeB">—</span></div>
-        <div class="rline"><span class="k">A direct booking keeps<small>per month, after the same rooms are sold</small></span><span class="v" id="oKeepM">—</span></div>
-        <div class="rline"><span class="k">A direct booking keeps<small>per year</small></span><span class="v" id="oKeepY">—</span></div>
+        <div class="rline"><span class="k">Room nights sold<small>rooms &times; nights, per month</small></span><span class="v dim" id="oRN">&mdash;</span></div>
+        <div class="rline"><span class="k">Revenue from those room nights<small>per month</small></span><span class="v dim" id="oRev">&mdash;</span></div>
+        <div class="rline big"><span class="k">A booking site takes<small>per month</small></span><span class="v" id="oTakeM">&mdash;</span></div>
+        <div class="rline big"><span class="k">A booking site takes<small>per year</small></span><span class="v" id="oTakeY">&mdash;</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per month</small></span><span class="v" id="oKeepM">&mdash;</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per year</small></span><span class="v" id="oKeepY">&mdash;</span></div>
       </div>
-      <p class="note">Plain arithmetic: rate &times; bookings &times; commission. It leaves out taxes, card fees and any other cost, so treat it as the size of the commission line, not as profit.</p>
+      <p class="note">Plain arithmetic: rooms &times; nights &times; rate gives the revenue, and the commission is that revenue &times; the percentage. It leaves out taxes, card fees and every other cost, so treat it as the size of the commission line, not as profit.</p>
     </div>
   </section>
 
@@ -120,58 +128,67 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
       <div class="grid two">
         <div>
           <label for="rRate">Nightly rate</label>
-          <input class="inp" id="rRate" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 165">
+          <input class="inp" id="rRate" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 165</p>
         </div>
         <div>
           <label for="rRooms">Rooms</label>
-          <input class="inp" id="rRooms" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 10">
+          <input class="inp" id="rRooms" type="number" inputmode="numeric" min="1" step="1">
+          <p class="hint">Example: 10</p>
         </div>
       </div>
       <div class="grid two">
         <div>
           <label for="kBed">Bed and linen</label>
-          <input class="inp" id="kBed" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 12">
+          <input class="inp" id="kBed" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 12</p>
         </div>
         <div>
           <label for="kBreak">Breakfast</label>
-          <input class="inp" id="kBreak" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 9">
+          <input class="inp" id="kBreak" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 9</p>
         </div>
         <div>
           <label for="kLaundry">Laundry</label>
-          <input class="inp" id="kLaundry" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 6">
+          <input class="inp" id="kLaundry" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 6</p>
         </div>
         <div>
           <label for="kClean">Cleaning</label>
-          <input class="inp" id="kClean" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 18">
+          <input class="inp" id="kClean" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 18</p>
         </div>
         <div>
           <label for="kUtil">Utilities</label>
-          <input class="inp" id="kUtil" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 14">
+          <input class="inp" id="kUtil" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 14</p>
         </div>
         <div>
           <label for="kOther">Other per night</label>
-          <input class="inp" id="kOther" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 7">
+          <input class="inp" id="kOther" type="number" inputmode="decimal" min="0" step="1">
+          <p class="hint">Example: 7</p>
         </div>
       </div>
       <div class="grid two">
         <div>
           <label for="rFixed">Fixed costs per month</label>
-          <input class="inp" id="rFixed" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 7500">
-          <p class="hint">Rent, salaries, insurance, the bills that arrive whether a room sells or not. A cost you leave empty counts as zero.</p>
+          <input class="inp" id="rFixed" type="number" inputmode="decimal" min="0" step="50">
+          <p class="hint">Example: 7500. Rent, salaries, insurance, the bills that arrive whether a room sells or not. A cost you leave empty counts as zero.</p>
         </div>
         <div>
           <label for="rPct">Booking site commission (%)</label>
-          <input class="inp" id="rPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="e.g. 18">
+          <input class="inp" id="rPct" type="number" inputmode="decimal" min="0" max="50" step="0.5">
+          <p class="hint">Example: 18</p>
         </div>
       </div>
 
       <div class="res" aria-live="polite">
-        <div class="rline"><span class="k">Cost per occupied night</span><span class="v dim" id="oCost">—</span></div>
-        <div class="rline big"><span class="k">Margin per night<small>rate minus cost per night</small></span><span class="v" id="oMargin">—</span></div>
-        <div class="rline"><span class="k">Margin per night after commission</span><span class="v" id="oMarginC">—</span></div>
-        <div class="rline"><span class="k">Break-even occupancy<small>to cover fixed costs, direct bookings</small></span><span class="v" id="oBe">—</span></div>
-        <div class="rline"><span class="k">Break-even occupancy<small>if every booking pays commission</small></span><span class="v" id="oBeC">—</span></div>
-        <div class="rline"><span class="k">Occupied nights needed<small>per month, direct bookings</small></span><span class="v dim" id="oNights">—</span></div>
+        <div class="rline"><span class="k">Cost per occupied night</span><span class="v dim" id="oCost">&mdash;</span></div>
+        <div class="rline big"><span class="k">Margin per night<small>rate minus cost per night</small></span><span class="v" id="oMargin">&mdash;</span></div>
+        <div class="rline"><span class="k">Margin per night after commission</span><span class="v" id="oMarginC">&mdash;</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>to cover fixed costs, direct bookings</small></span><span class="v" id="oBe">&mdash;</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>if every booking pays commission</small></span><span class="v" id="oBeC">&mdash;</span></div>
+        <div class="rline"><span class="k">Occupied nights needed<small>per month, direct bookings</small></span><span class="v dim" id="oNights">&mdash;</span></div>
       </div>
       <p class="note" id="costNote">Occupancy is counted against rooms &times; 30.4 nights a month. Fixed costs are spread over the nights you actually sell.</p>
     </div>
@@ -198,32 +215,36 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
     if (!isFinite(n)) return "\u2014";
     return Math.round(n * 100) + "%";
   };
-  var num = function(id){
-    var v = parseFloat($(id).value);
-    return isFinite(v) && v >= 0 ? v : 0;
-  };
-
   var val = function(id){
     var raw = $(id).value;
     if (raw === null || String(raw).trim() === "") return null;
     var v = parseFloat(raw);
     return isFinite(v) && v >= 0 ? v : null;
   };
+  var num = function(id){
+    var v = val(id);
+    return v === null ? 0 : v;
+  };
+  var dash = function(ids){
+    for (var i = 0; i < ids.length; i++) $(ids[i]).textContent = "\u2014";
+  };
 
   function commission(){
-    var rate = val("cRate"), book = val("cBook"), pctv = val("cPct");
-    var outs = ["oTakeM","oTakeY","oTakeB","oKeepM","oKeepY"];
-    if (rate === null || book === null || pctv === null) {
-      for (var i = 0; i < outs.length; i++) $(outs[i]).textContent = "\u2014";
+    var rooms = val("cRooms"), nights = val("cNights"), rate = val("cRate"), pctv = val("cPct");
+    var outs = ["oRN","oRev","oTakeM","oTakeY","oKeepM","oKeepY"];
+    if (rooms === null || nights === null || rate === null || pctv === null) {
+      dash(outs);
       return;
     }
-    var p = pctv / 100;
-    var takeM = rate * book * p;
-    $("oTakeM").textContent = fmt(takeM);
-    $("oTakeY").textContent = fmt(takeM * 12);
-    $("oTakeB").textContent = fmt(rate * p);
-    $("oKeepM").textContent = fmt(rate * book);
-    $("oKeepY").textContent = fmt(rate * book * 12);
+    var roomNights = rooms * nights;
+    var revenue = roomNights * rate;
+    var take = revenue * (pctv / 100);
+    $("oRN").textContent = roomNights.toLocaleString("en-US");
+    $("oRev").textContent = fmt(revenue);
+    $("oTakeM").textContent = fmt(take);
+    $("oTakeY").textContent = fmt(take * 12);
+    $("oKeepM").textContent = fmt(revenue);
+    $("oKeepY").textContent = fmt(revenue * 12);
   }
 
   function cost(){
@@ -232,7 +253,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
     var note = $("costNote");
     var baseNote = "Occupancy is counted against rooms \u00d7 30.4 nights a month. Fixed costs are spread over the nights you actually sell.";
     if (rateV === null || roomsV === null || fixedV === null || pctV === null) {
-      for (var oi = 0; oi < outs.length; oi++) $(outs[oi]).textContent = "\u2014";
+      dash(outs);
       note.className = "note";
       note.textContent = baseNote;
       return;
@@ -274,7 +295,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
 
   function all(){ commission(); cost(); }
 
-  var ids = ["cRate","cBook","cPct","rRate","rRooms","rFixed","rPct","kBed","kBreak","kLaundry","kClean","kUtil","kOther"];
+  var ids = ["cRooms","cNights","cRate","cPct","rRate","rRooms","rFixed","rPct","kBed","kBreak","kLaundry","kClean","kUtil","kOther"];
   for (var i = 0; i < ids.length; i++) {
     $(ids[i]).addEventListener("input", all);
     $(ids[i]).addEventListener("change", all);
