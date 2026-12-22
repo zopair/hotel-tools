@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d5b52">
+<title>Hotel Tools: Commission and Room Cost</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d5b52'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+--bg:#f5f3ee;--card:#ffffff;--ink:#152220;--muted:#6d7c78;--line:#e3e0d7;--line2:#cfccc1;
+--brand:#0d5b52;--brand-d:#083f39;--brand-l:#e6f1ee;--gold:#b0863c;--warn:#a8561c;--warn-l:#fbf0e6;
+--radius:16px;--shadow:0 1px 2px rgba(20,35,32,.06),0 8px 24px -18px rgba(20,35,32,.35);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--brand);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-top,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+.brand b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cur select{appearance:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:600;min-height:32px}
+.tabs{position:sticky;top:calc(46px + env(safe-area-inset-top,0px));z-index:29;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid var(--line)}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:10px 6px 9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand);background:linear-gradient(180deg,#fff,var(--brand-l))}
+main{padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card>h3{font-size:15px}
+.sub{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr;margin-top:12px}
+@media (min-width:520px){.grid.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom:5px}
+.inp{width:100%;min-height:44px;border:1px solid var(--line2);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink)}
+.inp:focus{outline:2px solid #bcd6d1;outline-offset:1px;border-color:var(--brand)}
+.inp[type=number]{-moz-appearance:textfield}
+.hint{font-size:11.5px;color:#8a9793;margin-top:4px}
+.res{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.rline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0eee7}
+.rline:last-child{border-bottom:0}
+.rline .k{font-size:13px;color:#41514d;min-width:0}
+.rline .k small{display:block;font-size:11.5px;color:#8a9793;font-weight:400}
+.rline .v{font-size:16px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rline .v.dim{color:var(--muted);font-weight:600}
+.rline.big .v{font-size:19px;color:var(--brand)}
+.note{font-size:12px;background:#f7f6f1;border:1px dashed var(--line2);border-radius:11px;padding:9px 10px;color:#54625e;line-height:1.55;margin-top:12px}
+.note.warn{background:var(--warn-l);border-color:#e8cdb4;color:#7d4318}
+.foot{text-align:center;padding:4px 10px 0}
+.foot a{font-size:12px;color:var(--brand);text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    </span>
+    <b>Hotel Tools</b>
+  </div>
+  <div class="cur">
+    <label class="sr" for="cur">Currency</label>
+    <select id="cur" aria-label="Currency">
+      <option value="USD" selected>USD $</option>
+      <option value="EUR">EUR &euro;</option>
+      <option value="GBP">GBP &pound;</option>
+      <option value="EGP">EGP</option>
+      <option value="SAR">SAR</option>
+      <option value="AED">AED</option>
+    </select>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab on" type="button" role="tab" data-view="commission" aria-selected="true">Commission</button>
+  <button class="tab" type="button" role="tab" data-view="cost" aria-selected="false">Room cost</button>
+</nav>
+
+<main>
+
+  <section class="view on" id="view-commission">
+    <div class="card">
+      <h3>What a booking site takes</h3>
+      <p class="sub">Enter your own numbers. Nothing is sent anywhere and nothing is saved.</p>
+      <div class="grid">
+        <div>
+          <label for="cRate">Average nightly rate</label>
+          <input class="inp" id="cRate" type="number" inputmode="decimal" min="0" step="1" value="180">
+        </div>
+        <div>
+          <label for="cBook">Bookings per month</label>
+          <input class="inp" id="cBook" type="number" inputmode="numeric" min="0" step="1" value="120">
+        </div>
+        <div>
+          <label for="cPct">Booking site commission (%)</label>
+          <input class="inp" id="cPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="18">
+          <p class="hint">Most booking sites charge between 10% and 30%.</p>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="rline big"><span class="k">A booking site takes<small>per month</small></span><span class="v" id="oTakeM">$3,888</span></div>
+        <div class="rline big"><span class="k">A booking site takes<small>per year</small></span><span class="v" id="oTakeY">$46,656</span></div>
+        <div class="rline"><span class="k">Per booking</span><span class="v dim" id="oTakeB">$32</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per month, after the same rooms are sold</small></span><span class="v" id="oKeepM">$21,600</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per year</small></span><span class="v" id="oKeepY">$259,200</span></div>
+      </div>
+      <p class="note">Plain arithmetic: rate &times; bookings &times; commission. It leaves out taxes, card fees and any other cost, so treat it as the size of the commission line, not as profit.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-cost">
+    <div class="card">
+      <h3>Cost of one occupied night</h3>
+      <p class="sub">Enter what one occupied room costs you per night, then the fixed costs of running the place.</p>
+      <div class="grid two">
+        <div>
+          <label for="rRate">Nightly rate</label>
+          <input class="inp" id="rRate" type="number" inputmode="decimal" min="0" step="1" value="180">
+        </div>
+        <div>
+          <label for="rRooms">Rooms</label>
+          <input class="inp" id="rRooms" type="number" inputmode="numeric" min="1" step="1" value="12">
+        </div>
+      </div>
+      <div class="grid two">
+        <div>
+          <label for="kBed">Bed and linen</label>
+          <input class="inp" id="kBed" type="number" inputmode="decimal" min="0" step="1" value="12">
+        </div>
+        <div>
+          <label for="kBreak">Breakfast</label>
+          <input class="inp" id="kBreak" type="number" inputmode="decimal" min="0" step="1" value="9">
+        </div>
+        <div>
+          <label for="kLaundry">Laundry</label>
+          <input class="inp" id="kLaundry" type="number" inputmode="decimal" min="0" step="1" value="6">
+        </div>
+        <div>
+          <label for="kClean">Cleaning</label>
+          <input class="inp" id="kClean" type="number" inputmode="decimal" min="0" step="1" value="18">
+        </div>
+        <div>
+          <label for="kUtil">Utilities</label>
+          <input class="inp" id="kUtil" type="number" inputmode="decimal" min="0" step="1" value="14">
+        </div>
+        <div>
+          <label for="kOther">Other per night</label>
+          <input class="inp" id="kOther" type="number" inputmode="decimal" min="0" step="1" value="7">
+        </div>
+      </div>
+      <div class="grid two">
+        <div>
+          <label for="rFixed">Fixed costs per month</label>
+          <input class="inp" id="rFixed" type="number" inputmode="decimal" min="0" step="50" value="9000">
+          <p class="hint">Rent, salaries, insurance, the bills that arrive whether a room sells or not.</p>
+        </div>
+        <div>
+          <label for="rPct">Booking site commission (%)</label>
+          <input class="inp" id="rPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="18">
+        </div>
+      </div>
+
+      <div class="res" aria-live="polite">
+        <div class="rline"><span class="k">Cost per occupied night</span><span class="v dim" id="oCost">$66</span></div>
+        <div class="rline big"><span class="k">Margin per night<small>rate minus cost per night</small></span><span class="v" id="oMargin">$114</span></div>
+        <div class="rline"><span class="k">Margin per night after commission</span><span class="v" id="oMarginC">$82</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>to cover fixed costs, direct bookings</small></span><span class="v" id="oBe">22%</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>if every booking pays commission</small></span><span class="v" id="oBeC">30%</span></div>
+        <div class="rline"><span class="k">Occupied nights needed<small>per month, direct bookings</small></span><span class="v dim" id="oNights">79</span></div>
+      </div>
+      <p class="note" id="costNote">Occupancy is counted against rooms &times; 30.4 nights a month. Fixed costs are spread over the nights you actually sell.</p>
+    </div>
+  </section>
+
+  <p class="foot"><a href="https://zopair.github.io/hotel-direct-booking/">Booking page demo</a></p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var cur = "USD";
+
+  var fmt = function(n){
+    if (!isFinite(n)) return "\u2014";
+    try {
+      return new Intl.NumberFormat("en-US", {style:"currency", currency:cur, maximumFractionDigits:0}).format(n);
+    } catch (e) {
+      return Math.round(n).toLocaleString("en-US") + " " + cur;
+    }
+  };
+  var pct = function(n){
+    if (!isFinite(n)) return "\u2014";
+    return Math.round(n * 100) + "%";
+  };
+  var num = function(id){
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  };
+
+  function commission(){
+    var rate = num("cRate"), book = num("cBook"), p = num("cPct") / 100;
+    var takeM = rate * book * p;
+    $("oTakeM").textContent = fmt(takeM);
+    $("oTakeY").textContent = fmt(takeM * 12);
+    $("oTakeB").textContent = fmt(rate * p);
+    $("oKeepM").textContent = fmt(rate * book);
+    $("oKeepY").textContent = fmt(rate * book * 12);
+  }
+
+  function cost(){
+    var rate = num("rRate"), rooms = Math.max(1, num("rRooms")), fixed = num("rFixed"), p = num("rPct") / 100;
+    var per = num("kBed") + num("kBreak") + num("kLaundry") + num("kClean") + num("kUtil") + num("kOther");
+    var margin = rate - per;
+    var marginC = rate * (1 - p) - per;
+    var capacity = rooms * 30.4;
+
+    $("oCost").textContent = fmt(per);
+    $("oMargin").textContent = fmt(margin);
+    $("oMarginC").textContent = fmt(marginC);
+
+    var note = $("costNote");
+    note.className = "note";
+
+    if (margin <= 0) {
+      $("oBe").textContent = "\u2014";
+      $("oBeC").textContent = "\u2014";
+      $("oNights").textContent = "\u2014";
+      note.className = "note warn";
+      note.textContent = "At these numbers one occupied night does not cover its own cost, so no occupancy can cover the fixed costs. Raise the rate or lower the per-night costs.";
+      return;
+    }
+
+    var be = fixed / margin;
+    $("oBe").textContent = pct(be / capacity);
+    $("oNights").textContent = Math.ceil(be).toLocaleString("en-US");
+
+    if (marginC <= 0) {
+      $("oBeC").textContent = "\u2014";
+      note.className = "note warn";
+      note.textContent = "Commission is larger than the margin, so a commission booking never covers the fixed costs. The direct break-even above is the number that still works.";
+      return;
+    }
+    $("oBeC").textContent = pct((fixed / marginC) / capacity);
+    note.textContent = "Occupancy is counted against rooms \u00d7 30.4 nights a month. Fixed costs are spread over the nights you actually sell.";
+  }
+
+  function all(){ commission(); cost(); }
+
+  var ids = ["cRate","cBook","cPct","rRate","rRooms","rFixed","rPct","kBed","kBreak","kLaundry","kClean","kUtil","kOther"];
+  for (var i = 0; i < ids.length; i++) {
+    $(ids[i]).addEventListener("input", all);
+    $(ids[i]).addEventListener("change", all);
+  }
+
+  $("cur").addEventListener("change", function(){ cur = this.value; all(); });
+
+  var tabs = document.querySelectorAll(".tab");
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener("click", function(){
+      var target = this.getAttribute("data-view");
+      for (var j = 0; j < tabs.length; j++) {
+        var on = tabs[j] === this;
+        tabs[j].classList.toggle("on", on);
+        tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      $("view-commission").classList.toggle("on", target === "commission");
+      $("view-cost").classList.toggle("on", target === "cost");
+      window.scrollTo(0, 0);
+    });
+  }
+
+  all();
+})();
+</script>
+</body>
+</html>
