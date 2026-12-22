@@ -116,62 +116,62 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
   <section class="view" id="view-cost">
     <div class="card">
       <h3>Cost of one occupied night</h3>
-      <p class="sub">Enter what one occupied room costs you per night, then the fixed costs of running the place.</p>
+      <p class="sub">Type what one occupied room costs you per night, then the fixed costs of running the place.</p>
       <div class="grid two">
         <div>
           <label for="rRate">Nightly rate</label>
-          <input class="inp" id="rRate" type="number" inputmode="decimal" min="0" step="1" value="180">
+          <input class="inp" id="rRate" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 165">
         </div>
         <div>
           <label for="rRooms">Rooms</label>
-          <input class="inp" id="rRooms" type="number" inputmode="numeric" min="1" step="1" value="12">
+          <input class="inp" id="rRooms" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 10">
         </div>
       </div>
       <div class="grid two">
         <div>
           <label for="kBed">Bed and linen</label>
-          <input class="inp" id="kBed" type="number" inputmode="decimal" min="0" step="1" value="12">
+          <input class="inp" id="kBed" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 12">
         </div>
         <div>
           <label for="kBreak">Breakfast</label>
-          <input class="inp" id="kBreak" type="number" inputmode="decimal" min="0" step="1" value="9">
+          <input class="inp" id="kBreak" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 9">
         </div>
         <div>
           <label for="kLaundry">Laundry</label>
-          <input class="inp" id="kLaundry" type="number" inputmode="decimal" min="0" step="1" value="6">
+          <input class="inp" id="kLaundry" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 6">
         </div>
         <div>
           <label for="kClean">Cleaning</label>
-          <input class="inp" id="kClean" type="number" inputmode="decimal" min="0" step="1" value="18">
+          <input class="inp" id="kClean" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 18">
         </div>
         <div>
           <label for="kUtil">Utilities</label>
-          <input class="inp" id="kUtil" type="number" inputmode="decimal" min="0" step="1" value="14">
+          <input class="inp" id="kUtil" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 14">
         </div>
         <div>
           <label for="kOther">Other per night</label>
-          <input class="inp" id="kOther" type="number" inputmode="decimal" min="0" step="1" value="7">
+          <input class="inp" id="kOther" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 7">
         </div>
       </div>
       <div class="grid two">
         <div>
           <label for="rFixed">Fixed costs per month</label>
-          <input class="inp" id="rFixed" type="number" inputmode="decimal" min="0" step="50" value="9000">
-          <p class="hint">Rent, salaries, insurance, the bills that arrive whether a room sells or not.</p>
+          <input class="inp" id="rFixed" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 7500">
+          <p class="hint">Rent, salaries, insurance, the bills that arrive whether a room sells or not. A cost you leave empty counts as zero.</p>
         </div>
         <div>
           <label for="rPct">Booking site commission (%)</label>
-          <input class="inp" id="rPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="18">
+          <input class="inp" id="rPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="e.g. 18">
         </div>
       </div>
 
       <div class="res" aria-live="polite">
-        <div class="rline"><span class="k">Cost per occupied night</span><span class="v dim" id="oCost">$66</span></div>
-        <div class="rline big"><span class="k">Margin per night<small>rate minus cost per night</small></span><span class="v" id="oMargin">$114</span></div>
-        <div class="rline"><span class="k">Margin per night after commission</span><span class="v" id="oMarginC">$82</span></div>
-        <div class="rline"><span class="k">Break-even occupancy<small>to cover fixed costs, direct bookings</small></span><span class="v" id="oBe">22%</span></div>
-        <div class="rline"><span class="k">Break-even occupancy<small>if every booking pays commission</small></span><span class="v" id="oBeC">30%</span></div>
-        <div class="rline"><span class="k">Occupied nights needed<small>per month, direct bookings</small></span><span class="v dim" id="oNights">79</span></div>
+        <div class="rline"><span class="k">Cost per occupied night</span><span class="v dim" id="oCost">—</span></div>
+        <div class="rline big"><span class="k">Margin per night<small>rate minus cost per night</small></span><span class="v" id="oMargin">—</span></div>
+        <div class="rline"><span class="k">Margin per night after commission</span><span class="v" id="oMarginC">—</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>to cover fixed costs, direct bookings</small></span><span class="v" id="oBe">—</span></div>
+        <div class="rline"><span class="k">Break-even occupancy<small>if every booking pays commission</small></span><span class="v" id="oBeC">—</span></div>
+        <div class="rline"><span class="k">Occupied nights needed<small>per month, direct bookings</small></span><span class="v dim" id="oNights">—</span></div>
       </div>
       <p class="note" id="costNote">Occupancy is counted against rooms &times; 30.4 nights a month. Fixed costs are spread over the nights you actually sell.</p>
     </div>
@@ -227,7 +227,17 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
   }
 
   function cost(){
-    var rate = num("rRate"), rooms = Math.max(1, num("rRooms")), fixed = num("rFixed"), p = num("rPct") / 100;
+    var rateV = val("rRate"), roomsV = val("rRooms"), fixedV = val("rFixed"), pctV = val("rPct");
+    var outs = ["oCost","oMargin","oMarginC","oBe","oBeC","oNights"];
+    var note = $("costNote");
+    var baseNote = "Occupancy is counted against rooms \u00d7 30.4 nights a month. Fixed costs are spread over the nights you actually sell.";
+    if (rateV === null || roomsV === null || fixedV === null || pctV === null) {
+      for (var oi = 0; oi < outs.length; oi++) $(outs[oi]).textContent = "\u2014";
+      note.className = "note";
+      note.textContent = baseNote;
+      return;
+    }
+    var rate = rateV, rooms = Math.max(1, roomsV), fixed = fixedV, p = pctV / 100;
     var per = num("kBed") + num("kBreak") + num("kLaundry") + num("kClean") + num("kUtil") + num("kOther");
     var margin = rate - per;
     var marginC = rate * (1 - p) - per;
@@ -237,7 +247,6 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
     $("oMargin").textContent = fmt(margin);
     $("oMarginC").textContent = fmt(marginC);
 
-    var note = $("costNote");
     note.className = "note";
 
     if (margin <= 0) {
@@ -260,7 +269,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
       return;
     }
     $("oBeC").textContent = pct((fixed / marginC) / capacity);
-    note.textContent = "Occupancy is counted against rooms \u00d7 30.4 nights a month. Fixed costs are spread over the nights you actually sell.";
+    note.textContent = baseNote;
   }
 
   function all(){ commission(); cost(); }
