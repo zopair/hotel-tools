@@ -86,28 +86,28 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
   <section class="view on" id="view-commission">
     <div class="card">
       <h3>What a booking site takes</h3>
-      <p class="sub">Enter your own numbers. Nothing is sent anywhere and nothing is saved.</p>
+      <p class="sub">Type your own numbers. Nothing is sent anywhere and nothing is saved.</p>
       <div class="grid">
         <div>
           <label for="cRate">Average nightly rate</label>
-          <input class="inp" id="cRate" type="number" inputmode="decimal" min="0" step="1" value="180">
+          <input class="inp" id="cRate" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 165">
         </div>
         <div>
           <label for="cBook">Bookings per month</label>
-          <input class="inp" id="cBook" type="number" inputmode="numeric" min="0" step="1" value="120">
+          <input class="inp" id="cBook" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 95">
         </div>
         <div>
           <label for="cPct">Booking site commission (%)</label>
-          <input class="inp" id="cPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="18">
+          <input class="inp" id="cPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="e.g. 18">
           <p class="hint">Most booking sites charge between 10% and 30%.</p>
         </div>
       </div>
       <div class="res" aria-live="polite">
-        <div class="rline big"><span class="k">A booking site takes<small>per month</small></span><span class="v" id="oTakeM">$3,888</span></div>
-        <div class="rline big"><span class="k">A booking site takes<small>per year</small></span><span class="v" id="oTakeY">$46,656</span></div>
-        <div class="rline"><span class="k">Per booking</span><span class="v dim" id="oTakeB">$32</span></div>
-        <div class="rline"><span class="k">A direct booking keeps<small>per month, after the same rooms are sold</small></span><span class="v" id="oKeepM">$21,600</span></div>
-        <div class="rline"><span class="k">A direct booking keeps<small>per year</small></span><span class="v" id="oKeepY">$259,200</span></div>
+        <div class="rline big"><span class="k">A booking site takes<small>per month</small></span><span class="v" id="oTakeM">—</span></div>
+        <div class="rline big"><span class="k">A booking site takes<small>per year</small></span><span class="v" id="oTakeY">—</span></div>
+        <div class="rline"><span class="k">Per booking</span><span class="v dim" id="oTakeB">—</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per month, after the same rooms are sold</small></span><span class="v" id="oKeepM">—</span></div>
+        <div class="rline"><span class="k">A direct booking keeps<small>per year</small></span><span class="v" id="oKeepY">—</span></div>
       </div>
       <p class="note">Plain arithmetic: rate &times; bookings &times; commission. It leaves out taxes, card fees and any other cost, so treat it as the size of the commission line, not as profit.</p>
     </div>
@@ -203,8 +203,21 @@ label{display:block;font-size:12.5px;font-weight:600;color:#41514d;margin-bottom
     return isFinite(v) && v >= 0 ? v : 0;
   };
 
+  var val = function(id){
+    var raw = $(id).value;
+    if (raw === null || String(raw).trim() === "") return null;
+    var v = parseFloat(raw);
+    return isFinite(v) && v >= 0 ? v : null;
+  };
+
   function commission(){
-    var rate = num("cRate"), book = num("cBook"), p = num("cPct") / 100;
+    var rate = val("cRate"), book = val("cBook"), pctv = val("cPct");
+    var outs = ["oTakeM","oTakeY","oTakeB","oKeepM","oKeepY"];
+    if (rate === null || book === null || pctv === null) {
+      for (var i = 0; i < outs.length; i++) $(outs[i]).textContent = "\u2014";
+      return;
+    }
+    var p = pctv / 100;
     var takeM = rate * book * p;
     $("oTakeM").textContent = fmt(takeM);
     $("oTakeY").textContent = fmt(takeM * 12);
